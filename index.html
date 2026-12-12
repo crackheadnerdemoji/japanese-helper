@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese Number Listening Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>数字 Listening Practice</h1>
+      <p class="sub">Listen to a number from 1 to 100,000 and type what you hear.</p>
+    </header>
+
+    <section class="stats" aria-label="Score">
+      <div><span id="score">0 / 0</span><small>correct</small></div>
+      <div><span id="streak">0</span><small>streak</small></div>
+      <div><span id="best">0</span><small>best streak</small></div>
+    </section>
+
+    <section class="card">
+      <div class="audio-buttons">
+        <button id="play" class="big">▶ Start</button>
+        <button id="slow" disabled>🐢 Slow</button>
+      </div>
+
+      <form id="answer-form" autocomplete="off">
+        <input id="answer" type="text" inputmode="text" autocapitalize="off" spellcheck="false"
+          placeholder="e.g. 123 or hyaku nijuu san" disabled aria-label="Your answer">
+        <button type="submit" id="check" disabled>Check</button>
+      </form>
+      <p class="tip">Type the number (123) or the romaji (hyaku nijuu san). Spaces and long vowels (juu / jū / ju) don't matter.</p>
+
+      <div class="row">
+        <button id="hint" disabled>💡 Hint</button>
+        <button id="skip" disabled>Skip / reveal</button>
+      </div>
+
+      <div id="hint-box" class="hint" hidden></div>
+      <div id="result" class="result" hidden aria-live="polite"></div>
+      <button id="next" class="big" hidden>Next ▶</button>
+    </section>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <label>Voice <select id="voice"></select></label>
+      <label>Normal speed <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"> <span id="rate-val">1.0</span></label>
+      <label><input id="variants" type="checkbox" checked> Use reading variants (yon/shi, nana/shichi, kyuu/ku)</label>
+      <button id="reset" type="button">Reset score</button>
+    </details>
+
+    <p id="voice-warning" class="warning" hidden>
+      No Japanese voice was found on this device. On iPhone/Mac: Settings → Accessibility → Spoken Content → Voices → Japanese.
+      On Windows: Settings → Time &amp; language → Speech → add Japanese. On Android: install Japanese in Google text-to-speech.
+    </p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
