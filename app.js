@@ -47,10 +47,22 @@ function loadVoices() {
   els.warning.hidden = voices.length > 0 || speechSynthesis.getVoices().length === 0;
 }
 
+let speakTimer = null;
+const SPEAK_DELAY_MS = 1000;
+
+// Wait a moment before speaking so the audio output can wake up; otherwise
+// many devices clip the start of the first word. The leading "、" adds a
+// short silent lead-in for the same reason.
 function speak(rate) {
   if (!current) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(current.reading.kana);
+  clearTimeout(speakTimer);
+  const text = current.reading.kana;
+  speakTimer = setTimeout(() => sayNow(text, rate), SPEAK_DELAY_MS);
+}
+
+function sayNow(text, rate) {
+  const u = new SpeechSynthesisUtterance(`、${text}`);
   u.lang = 'ja-JP';
   const v = voices.find((x) => x.voiceURI === prefs.voice) || voices[0];
   if (v) u.voice = v;
